@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Copa do Mundo 2026</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --verde-mexico: #006847;
+            --vermelho-mexico: #ce1126;
+            --azul-eua: #002868;
+            --vermelho-eua: #bf0a30;
+            --branco: #ffffff;
+            --dourado: #ffd700;
+            --dourado-escuro: #d4af37;
+            
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-bg-strong: rgba(255, 255, 255, 0.12);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            --glass-blur: blur(24px) saturate(180%);
+        }
+
+        html, body {
+            min-height: 100vh;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--branco);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body {
+            background: linear-gradient(135deg, 
+                #006847 0%, 
+                #002868 25%, 
+                #ce1126 50%, 
+                #bf0a30 75%, 
+                #006847 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 20s ease infinite;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.5;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--dourado);
+            top: -100px;
+            left: -100px;
+            animation: float1 15s ease-in-out infinite;
+        }
+
+        .orb-2 {
+            width: 350px;
+            height: 350px;
+            background: var(--verde-mexico);
+            bottom: -50px;
+            right: -50px;
+            animation: float2 18s ease-in-out infinite;
+        }
+
+        .orb-3 {
+            width: 300px;
+            height: 300px;
+            background: var(--vermelho-eua);
+            top: 40%;
+            left: 50%;
+            animation: float3 22s ease-in-out infinite;
+        }
+
+        @keyframes float1 {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(100px, 50px); }
+        }
+
+        @keyframes float2 {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(-80px, -60px); }
+        }
+
+        @keyframes float3 {
+            0%, 100% { transform: translate(-50%, -50%); }
+            50% { transform: translate(-30%, -70%); }
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 40px 20px 20px;
+        }
+
+        .header {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: 28px;
+            padding: 40px 32px;
+            margin-bottom: 28px;
+            box-shadow: var(--glass-shadow);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.6), 
+                transparent);
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at top, rgba(255, 215, 0, 0.15), transparent 70%);
+            pointer-events: none;
+        }
+
+        .header h1 {
+            font-size: clamp(2.2rem, 5.5vw, 4rem);
+            font-weight: 900;
+            letter-spacing: -0.03em;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #ffffff 0%, #ffd700 50%, #ffffff 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 20px rgba(255, 215, 0, 0.3);
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .subtitle {
+            font-size: 1.15rem;
+            font-weight: 500;
+            opacity: 0.95;
+            margin-bottom: 20px;
+            letter-spacing: 0.02em;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header .user-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            padding: 10px 20px;
+            border-radius: 100px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 1;
+        }
+
+        .flags {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            margin-top: 20px;
+            font-size: 1.8rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* BARRA DE PESQUISA */
+        .search-bar {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 8px;
+            margin-bottom: 24px;
+            box-shadow: var(--glass-shadow);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .search-bar::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.4), 
+                transparent);
+        }
+
+        .search-bar:focus-within {
+            border-color: rgba(255, 215, 0, 0.5);
+            box-shadow: 0 8px 32px rgba(255, 215, 0, 0.15), var(--glass-shadow);
+        }
+
+        .search-icon {
+            font-size: 1.3rem;
+            padding-left: 12px;
+            opacity: 0.8;
+        }
+
+        .search-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            color: var(--branco);
+            font-size: 1.05rem;
+            font-family: inherit;
+            font-weight: 500;
+            padding: 14px 0;
+        }
+
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .search-clear {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: var(--branco);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-right: 8px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .search-clear.visible {
+            display: flex;
+        }
+
+        .search-clear:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.1);
+        }
+
+        /* Card de Ações */
+        .actions-card {
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 20px 24px;
+            margin-bottom: 28px;
+            box-shadow: var(--glass-shadow);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .actions-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.4), 
+                transparent);
+        }
+
+        .actions-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .counter {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: linear-gradient(135deg, var(--dourado), var(--dourado-escuro));
+            color: #1a1a2e;
+            padding: 4px 14px;
+            border-radius: 100px;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .btn {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: var(--branco);
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(10px);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.22);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        /* Grid de seleções */
+        .selections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .selection-card {
+            background: var(--glass-bg-strong);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--glass-shadow);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+        }
+
+        .selection-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.5), 
+                transparent);
+            z-index: 2;
+        }
+
+        .selection-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+            border-color: rgba(255, 215, 0, 0.4);
+        }
+
+        .selection-card.hidden {
+            display: none;
+        }
+
+        .selection-image {
+            width: 100%;
+            height: 200px;
+            object-fit: contain;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+            display: block;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .selection-image-placeholder {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            background: linear-gradient(135deg, rgba(0, 104, 71, 0.4), rgba(0, 40, 104, 0.4));
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .selection-content {
+            padding: 20px 22px 22px;
+        }
+
+        .selection-name {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 14px;
+            color: var(--branco);
+            letter-spacing: -0.01em;
+        }
+
+        .selection-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .info-label {
+            opacity: 0.7;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            font-weight: 500;
+        }
+
+        .info-value {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .titles-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.25), rgba(212, 175, 55, 0.25));
+            border: 1px solid rgba(255, 215, 0, 0.5);
+            padding: 4px 12px;
+            border-radius: 100px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--dourado);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 60px 20px;
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            opacity: 0.9;
+            display: none;
+        }
+
+        .no-results.visible {
+            display: block;
+        }
+
+        .no-results .icon {
+            font-size: 4rem;
+            margin-bottom: 16px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 24px 20px 40px;
+            font-size: 0.8rem;
+            opacity: 0.7;
+            line-height: 1.6;
+        }
+
+        .footer .signature {
+            font-size: 0.75rem;
+            margin-top: 6px;
+            opacity: 0.8;
+        }
+
+        .footer a {
+            color: var(--dourado);
+            text-decoration: none;
+            font-weight: 600;
+            transition: opacity 0.3s;
+        }
+
+        .footer a:hover {
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 12px;
+            }
+            
+            .header {
+                padding: 28px 20px;
+            }
+
+            .actions-card {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .btn-group {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🏆 Copa do Mundo 2026</h1>
+            <p class="subtitle">Canadá • México • Estados Unidos</p>
+            <div class="flags">
+                <span>🇨🇦</span>
+                <span>🇲🇽</span>
+                <span>🇺🇸</span>
+            </div>
+            <br>
+            {% for nome in lista_dados %}
+                <div class="user-badge">
+                    <span>👤</span>
+                    <span>{{ nome[0] if nome[0] else 'Seu Nome' }}</span>
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- BARRA DE PESQUISA -->
+        <div class="search-bar">
+            <span class="search-icon">🔍</span>
+            <input 
+                type="text" 
+                id="searchInput" 
+                class="search-input" 
+                placeholder="Pesquisar por seleção ou continente..."
+                autocomplete="off"
+            >
+            <button type="button" class="search-clear" id="searchClear" onclick="clearSearch()">✕</button>
+        </div>
+
+        <!-- Card de Ações -->
+        <div class="actions-card">
+            <div class="actions-title">
+                🌎 Seleções 
+                <span class="counter" id="visibleCounter">{{ lista_front|length }}</span>
+            </div>
+            <div class="btn-group">
+                <form action="/sort" method="post" style="display: inline;">
+                    <button type="submit" class="btn">
+                        <span>🔼</span> Ordenar A-Z
+                    </button>
+                </form>
+                <form action="/reverse" method="post" style="display: inline;">
+                    <button type="submit" class="btn">
+                        <span>🔽</span> Ordenar Z-A
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Grid de Seleções -->
+        <div class="selections-grid" id="selectionsGrid">
+            {% for selecao in lista_front %}
+                <div class="selection-card" 
+                     data-nome="{{ selecao[0]|lower }}" 
+                     data-continente="{{ selecao[1]|lower }}">
+                    {% if selecao|length > 3 and selecao[3] %}
+                        <img src="{{ selecao[3] }}" 
+                             alt="{{ selecao[0] }}" 
+                             class="selection-image" 
+                             onerror="this.outerHTML='<div class=\'selection-image-placeholder\'>⚽</div>'">
+                    {% else %}
+                        <div class="selection-image-placeholder">⚽</div>
+                    {% endif %}
+                    <div class="selection-content">
+                        <div class="selection-name">{{ selecao[0] }}</div>
+                        <div class="selection-info">
+                            <div class="info-row">
+                                <span class="info-label">Continente</span>
+                                <span class="info-value">{{ selecao[1] }}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Títulos Mundiais</span>
+                                <span class="titles-badge">🏆 {{ selecao[2] }}</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Mensagem quando pesquisa não tem resultado -->
+        <div class="no-results" id="noResults">
+            <div class="icon">🔎</div>
+            <p>Nenhuma seleção encontrada com esse termo.</p>
+        </div>
+
+        <!-- Rodapé com créditos -->
+        <div class="footer">
+            <div>FIFA World Cup 2026™ • United 2026</div>
+            <div class="signature">
+                Desenvolvido por <a href="https://github.com/CauaMeireles" target="_blank">CauaMeireles</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Filtro de pesquisa em tempo real
+        const searchInput = document.getElementById('searchInput');
+        const searchClear = document.getElementById('searchClear');
+        const cards = document.querySelectorAll('.selection-card');
+        const noResults = document.getElementById('noResults');
+        const counter = document.getElementById('visibleCounter');
+        const grid = document.getElementById('selectionsGrid');
+
+        function filterCards() {
+            const term = searchInput.value.toLowerCase().trim();
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const nome = card.dataset.nome || '';
+                const continente = card.dataset.continente || '';
+                const match = nome.includes(term) || continente.includes(term);
+                
+                if (match) {
+                    card.classList.remove('hidden');
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            counter.textContent = visibleCount;
+
+            if (visibleCount === 0 && term !== '') {
+                noResults.classList.add('visible');
+                grid.style.display = 'none';
+            } else {
+                noResults.classList.remove('visible');
+                grid.style.display = 'grid';
+            }
+
+            // Mostrar/esconder botão de limpar
+            if (term !== '') {
+                searchClear.classList.add('visible');
+            } else {
+                searchClear.classList.remove('visible');
+            }
+        }
+
+        function clearSearch() {
+            searchInput.value = '';
+            filterCards();
+            searchInput.focus();
+        }
+
+        searchInput.addEventListener('input', filterCards);
+    </script>
+</body>
+</html>
